@@ -1,19 +1,19 @@
 [package]
-name = "sidex"
-version = "0.1.3"
-description = "SideX - A fast, open-source code editor"
-authors = ["Siden Technologies Inc"]
+name = "adhicode"
+version = "1.0.0"
+description = "ADHICODE - Modern code editor with built-in AI"
+authors = ["ADHICODE Team"]
 license = "MIT"
-repository = "https://github.com/sidenai/sidex"
+repository = "https://github.com/ADHICODE/ADHICODE"
 edition = "2021"
 rust-version = "1.91.0"
 
 [[bin]]
-name = "SideX"
+name = "ADHICODE"
 path = "src/main.rs"
 
 [lib]
-name = "sidex_lib"
+name = "adhicode_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

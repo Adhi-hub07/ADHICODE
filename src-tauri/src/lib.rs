@@ -336,8 +336,8 @@ fn build_menu(app: &tauri::AppHandle) -> tauri::Result<Menu<tauri::Wry>> {
         .separator()
         .build()?;
 
-    let sidex_menu = SubmenuBuilder::with_id(app, "sidex_menu", "SideX")
-        .item(&PredefinedMenuItem::about(app, Some("About SideX"), None)?)
+    let adhicode_menu = SubmenuBuilder::with_id(app, "adhicode_menu", "ADHICODE")
+        .item(&PredefinedMenuItem::about(app, Some("About ADHICODE"), None)?)
         .separator()
         .item(&PredefinedMenuItem::services(app, None)?)
         .separator()
@@ -351,7 +351,7 @@ fn build_menu(app: &tauri::AppHandle) -> tauri::Result<Menu<tauri::Wry>> {
     let menu = Menu::with_items(
         app,
         &[
-            &sidex_menu,
+            &adhicode_menu,
             &file_menu,
             &edit_menu,
             &selection_menu,
@@ -446,7 +446,7 @@ pub fn run() {
                 .app_data_dir()
                 .expect("failed to resolve app data dir");
             std::fs::create_dir_all(&app_data).ok();
-            let db_path = app_data.join("sidex_storage.db");
+            let db_path = app_data.join("adhicode_storage.db");
             let db = StorageDb::new(db_path.to_str().unwrap())
                 .expect("failed to initialize storage database");
 
@@ -467,9 +467,9 @@ pub fn run() {
                 }
             }
 
-            let sidex_db_path = app_data.join("sidex_state.db");
+            let sidex_db_path = app_data.join("adhicode_state.db");
             let sidex_db = sidex_db::Database::open(&sidex_db_path)
-                .expect("failed to initialize sidex-db state database");
+                .expect("failed to initialize adhicode state database");
             app.manage(Arc::new(SidexDbState::new(sidex_db)));
 
             let process_store = app.state::<Arc<ProcessStore>>();
@@ -514,7 +514,7 @@ pub fn run() {
             if let Some(window) = app.get_webview_window("main") {
                 let escaped = id.replace('\\', "\\\\").replace('\'', "\\'");
                 let _ = window.eval(format!(
-                    "window.dispatchEvent(new CustomEvent('sidex-native-menu', {{ detail: '{escaped}' }}))"
+                    "window.dispatchEvent(new CustomEvent('adhicode-native-menu', {{ detail: '{escaped}' }}))"
                 ));
             }
         })

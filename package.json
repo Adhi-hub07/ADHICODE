@@ -1,6 +1,6 @@
 {
-  "name": "sidex",
-  "version": "0.1.3",
+  "name": "adhicode",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "setup": "node scripts/generate-extension-meta.js",
